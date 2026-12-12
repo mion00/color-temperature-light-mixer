@@ -1,9 +1,9 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # script/type-check: Run type checking tools
 #
-# Runs Pyright type checker to validate type annotations and catch type-related
-# issues. Uses 'basic' type checking mode.
+# Runs Pyright against the integration and synchronized Python tooling. Uses
+# 'basic' type checking mode.
 #
 # Usage:
 #   ./script/type-check
@@ -18,8 +18,13 @@ cd "$SCRIPT_DIR/.."
 
 # shellcheck source=script/.lib/output.sh
 source "$SCRIPT_DIR/.lib/output.sh"
+# shellcheck source=script/.lib/integration.sh
+source "$SCRIPT_DIR/.lib/integration.sh"
+# shellcheck source=script/.lib/ha_envs.sh
+source "$SCRIPT_DIR/.lib/ha_envs.sh"
 
 activate_venv
+ha_envs_require_minimum
 
 run_hook "type-check" "pre"
 
@@ -30,7 +35,13 @@ if ! command -v pyright >/dev/null 2>&1; then
     die "Node.js dependencies not installed. Run: npm ci"
 fi
 
-pyright
+PYRIGHT_PATHS=("$INTEGRATION_PATH")
+PYRIGHT_PATHS+=(script/.lib/)
+if [[ -d script/tests ]]; then
+    PYRIGHT_PATHS+=(script/tests/)
+fi
+
+pyright "${PYRIGHT_PATHS[@]}"
 
 run_hook "type-check" "post"
 log_success "Type checking completed"
