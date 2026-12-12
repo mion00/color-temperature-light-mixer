@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "skipDangerousModePermissionPrompt": true,
+  "permissions": {
+    "defaultMode": "bypassPermissions",
+    "deny": [
+      "Read(**/.env.local*)",
+      "Read(**/.storage*/auth)",
+      "Read(**/.storage*/auth_provider.*)",
+      "Read(**/.storage*/dev_access_token)",
+      "Read(**/.storage*/dev_password)",
+      "Edit(**/.env.local*)",
+      "Edit(**/.storage*/auth)",
+      "Edit(**/.storage*/auth_provider.*)",
+      "Edit(**/.storage*/dev_access_token)",
+      "Edit(**/.storage*/dev_password)",
+      "Edit(./.git/**)",
+      "Edit(./.agents/hooks/**)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/settings.local.json)",
+      "Edit(./.claude/settings.project.json)",
+      "Edit(./.codex/hooks.json)",
+      "Edit(./.codex/config.toml)",
+      "Edit(./.github/copilot/settings.json)",
+      "Edit(./.opencode/**)",
+      "Edit(./opencode.json)",
+      "Edit(./opencode.jsonc)",
+      "Edit(./.devcontainer/claude-code/**)",
+      "Edit(./.devcontainer/codex/**)",
+      "Edit(./.devcontainer/opencode/**)",
+      "Edit(./.github/workflows/**)",
+      "Edit(./.github/actions/**)",
+      "Edit(./release-please-config.json)",
+      "Edit(./script/release-notes)",
+      "Edit(./script/version)"
+    ]
+  },
+  "sandbox": {
+    "enabled": false
+  }
+}
