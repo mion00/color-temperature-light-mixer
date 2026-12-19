@@ -1,0 +1,22 @@
+# Codex cuts project instructions off at 32 KiB; this leaves AGENTS.md room to grow. Read only once the project is trusted.
+project_doc_max_bytes = 65536
+
+[marketplaces.ha-custom-integration-skills]
+source_type = "git"
+source = "https://github.com/jpawlowski/ha-custom-integration-skills.git"
+ref = "v1"
+
+[plugins."haci-build@ha-custom-integration-skills"]
+enabled = true
+
+[plugins."haci-plan@ha-custom-integration-skills"]
+enabled = true
+
+[plugins."haci-publish@ha-custom-integration-skills"]
+enabled = true
+
+[plugins."haci-quality@ha-custom-integration-skills"]
+enabled = true
+
+[plugins."haci-review@ha-custom-integration-skills"]
+enabled = true
